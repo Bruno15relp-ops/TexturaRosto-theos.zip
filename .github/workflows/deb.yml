@@ -11,6 +11,7 @@ jobs:
           chmod +x ~/theos/bin/ldid
           unzip -o TexturaRosto-theos.zip
           cd TexturaRosto
+          sed -i '' 's/(strong) UIWindow/(nonatomic, strong) UIWindow/' main.m
           export PATH=$HOME/theos/bin:$PATH
           make package FINALPACKAGE=1 THEOS=$HOME/theos THEOS_PLATFORM_DEB_COMPRESSION_TYPE=gzip
       - uses: actions/upload-artifact@v4
