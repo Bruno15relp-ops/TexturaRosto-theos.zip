@@ -6,11 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          brew install ldid make dpkg
           git clone --recursive https://github.com/theos/theos.git ~/theos
+          curl -fL -o ~/theos/bin/ldid https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus7/ldid_macosx_x86_64
+          chmod +x ~/theos/bin/ldid
           unzip -o TexturaRosto-theos.zip
           cd TexturaRosto
-          THEOS=~/theos gmake package FINALPACKAGE=1
+          export PATH=$HOME/theos/bin:$PATH
+          make package FINALPACKAGE=1 THEOS=$HOME/theos THEOS_PLATFORM_DEB_COMPRESSION_TYPE=gzip
       - uses: actions/upload-artifact@v4
         with:
           name: TexturaRosto-deb
