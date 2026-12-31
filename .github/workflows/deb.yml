@@ -1,0 +1,17 @@
+name: deb
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          brew install ldid make dpkg
+          git clone --recursive https://github.com/theos/theos.git ~/theos
+          unzip -o TexturaRosto-theos.zip
+          cd TexturaRosto
+          THEOS=~/theos gmake package FINALPACKAGE=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TexturaRosto-deb
+          path: TexturaRosto/packages/*.deb
